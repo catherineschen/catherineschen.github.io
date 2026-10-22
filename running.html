@@ -1,0 +1,42 @@
+---
+layout: default
+title : Running
+navbar_title: Running
+---
+
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css" />
+
+<div class="row">
+    <div class="col">
+        <div class="card border-0 shadow-sm bg-white">
+            <div class="card-body p-5">
+                <h2>Running</h2>
+                <p>In a previous life, I hurdled and swam, but now I just enjoy running slow from time to time. Some runs have been close to home, but others have taken me on some cool sightseeing adventures. Here's a map of all the places around the world running has taken me so far :)</p>
+                <div id="race-map" style="height: 500px; width: 100%;" class="rounded"></div>
+                {% if site.data.races.size == 0 %}
+                <p class="text-muted small mt-3">Add races to <code>_data/races.yml</code> to populate the map.</p>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
+<script>
+    var races = {{ site.data.races | jsonify }};
+    var map = L.map('race-map', {worldCopyJump: true}).setView([20, 0], 2);
+    L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+        maxZoom: 18,
+        attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'
+    }).addTo(map);
+    var bounds = [];
+    races.forEach(function (r) {
+        var html = '<strong>' + r.name + '</strong><br>' + r.location;
+        if (r.distance) html += '<br>' + r.distance;
+        if (r.date) html += ' &middot; ' + r.date;
+        if (r.time) html += '<br>' + r.time;
+        L.marker([r.lat, r.lon]).addTo(map).bindPopup(html);
+        bounds.push([r.lat, r.lon]);
+    });
+    if (bounds.length > 1) map.fitBounds(bounds, {padding: [30, 30]});
+</script>

@@ -8,6 +8,7 @@ people:
   - name: Yuhan Wang
     institution: Smith College
     date: Jan - May 2023
+    next: PhD at Georgia Tech
     with: Prof. Jeff Huang
   - name: Lucas Weissman
     institution: Williams College

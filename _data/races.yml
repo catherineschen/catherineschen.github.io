@@ -1,0 +1,44 @@
+# Races shown on the /running map. Add one entry per race.
+# - name: Boston Marathon
+#   location: Boston, MA, USA
+#   lat: 42.3601
+#   lon: -71.0589
+#   distance: Marathon
+#   date: April 2024
+#   time: "3:45:00"   # optional
+- name: Boston 10K for Women
+  location: Boston, MA, USA
+  lat: 42.3555
+  lon: -71.0650
+  distance: 10K
+  date: "2021"
+- name: Boston 10K
+  location: Boston, MA, USA
+  lat: 42.3500
+  lon: -71.0780
+  distance: 10K
+  date: "2018"
+- name: Newport Liberty Half Marathon
+  location: Jersey City, NJ, USA
+  lat: 40.7178
+  lon: -74.0431
+  distance: Half marathon
+  date: "2019"
+- name: Providence Half Marathon
+  location: Providence, RI, USA
+  lat: 41.8240
+  lon: -71.4128
+  distance: Half marathon
+  date: "2022"
+- name: Antwerp Half Marathon
+  location: Antwerp, Belgium
+  lat: 51.2194
+  lon: 4.4025
+  distance: Half marathon
+  date: "2026"
+- name: Mo Run 5K
+  location: Edinburgh, UK
+  lat: 55.9533
+  lon: -3.1883
+  distance: 5K
+  date: "2017"
