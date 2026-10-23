@@ -42,3 +42,9 @@
   lon: -3.1883
   distance: 5K
   date: "2017"
+- name: Ocean Road 10K
+  location: Narragansett, RI, USA
+  lat: 41.4501
+  lon: -71.4495
+  distance: 10K
+  date: "2023"
